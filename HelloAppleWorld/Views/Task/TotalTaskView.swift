@@ -1,0 +1,29 @@
+//
+//  TotalTaskView.swift
+//  HelloAppleWorld
+//
+//  Created by 이은지 on 3/30/26.
+//
+
+import SwiftUI
+
+struct TotalTaskView: View {
+    @Binding var tasks: [Task]
+    
+    var body: some View {
+        ScrollView {
+            VStack(spacing: 20) {
+                ForEach(tasks.indices, id: \.self) { index in
+                    TaskCardView(task: $tasks[index])
+                }
+            }
+            .padding(.horizontal, 10)
+        }
+        .scrollIndicators(.hidden)
+        .ignoresSafeArea()
+    }
+}
+
+//#Preview {
+//    TotalTaskView()
+//}
