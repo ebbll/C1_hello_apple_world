@@ -9,6 +9,7 @@ import SwiftUI
 
 struct UserInfoView: View {
     @Binding var userInfo: UserInfo
+    @Binding var progress: Double
     
     var body: some View {
         VStack {
@@ -26,11 +27,13 @@ struct UserInfoView: View {
             .padding()
             
             VStack {
-                Label("벅뚜벅뚜 걸어가는중...🦛", systemImage: "progress.indicator")
-                    .font(.title3)
-                    .labelStyle(.titleOnly)
+                Text("전체 목표 중 \(Int(progress * 100))% 달성했어요")
+                    .font(.title2.bold())
 
-                ProgressView(value: 0.3)
+                Text(progress < 1.0 ? "느림보 하마가 벅뚜벅뚜 걸어가는 중...🦛" : "완벽한 아카데미 적응을 축하해요! 🎉")
+                    .font(.caption)
+
+                ProgressView(value: progress)
                     .padding()
             }
             .padding()
@@ -38,6 +41,6 @@ struct UserInfoView: View {
     }
 }
 
-//#Preview {
-//    UserInfoView(userInfo: .constant(UserInfo(nickname: "이은지")))
-//}
+#Preview {
+    UserInfoView(userInfo: .constant(UserInfo(nickname: "이은지", profileImage: "Avatar")), progress: .constant(0.5))
+}

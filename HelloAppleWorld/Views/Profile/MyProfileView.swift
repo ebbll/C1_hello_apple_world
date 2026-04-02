@@ -23,6 +23,6 @@ struct MyProfileView: View {
     }
 }
 
-//#Preview {
-//    MyProfileView()
-//}
+#Preview {
+    MyProfileView(userInfo: .constant(UserInfo(nickname: "이은지", profileImage: "Avatar")))
+}

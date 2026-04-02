@@ -23,6 +23,7 @@ struct TaskCardView: View {
                 
                 Text(task.title)
                     .font(.title3.bold())
+                    .strikethrough(task.isDone, color: .primary)
                 
                 Spacer()
             }
@@ -46,13 +47,8 @@ struct TaskCardView: View {
             HStack(alignment: .center, spacing: 10) {
                 Spacer()
                 
-//                Toggle(task.isDone ? "완료" : "완료하기", isOn: $task.isDone)
-//                    .toggleStyle(.button)
-//                Toggle("즐겨찾기", isOn: $task.isStarred)
-//                    .toggleStyle(.button)
-                
-                // TODO - Toggle 대신 Image로 바꿔도 되는 걸까?
-                Image(systemName: task.isStarred ? "star.fill" : "star")
+                // TODO - Button으로 변경하기
+                Image(systemName: task.isStarred ? "bookmark.fill" : "bookmark")
                     .onTapGesture {
                         task.isStarred.toggle()
                     }
@@ -64,11 +60,11 @@ struct TaskCardView: View {
         .background(
             RoundedRectangle(cornerRadius: 10, style: .continuous)
                 .fill(.background)
-                .shadow(color: .black.opacity(0.1), radius: 5, x: 0, y: 2)
+                .shadow(color: .black.opacity(0.1), radius: 10, x: 0, y: 2)
         )
     }
 }
 
-//#Preview {
-//    TaskCardView()
-//}
+#Preview {
+    TaskCardView(task: .constant(Task(title: "운동하기", labels: ["운동", "건강"], content: "오늘은 30분만 달려보자!", isDone: false, isStarred: true)))
+}
