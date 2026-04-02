@@ -11,7 +11,6 @@ struct TaskCardView: View {
     @Binding var task: Task
     
     var body: some View {
-        // TODO - Group, GroupBox, Section 중 뭘 쓰는 게 좋을까?
         VStack(alignment: .leading, spacing: 15) {
             HStack {
                 Button(action: {
