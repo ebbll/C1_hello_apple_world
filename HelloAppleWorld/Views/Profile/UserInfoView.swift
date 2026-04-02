@@ -30,7 +30,7 @@ struct UserInfoView: View {
                 Text("전체 목표 중 \(Int(progress * 100))% 달성했어요")
                     .font(.title2.bold())
 
-                Text(progress < 1.0 ? "느림보 하마가 벅뚜벅뚜 걸어가는 중...🦛" : "완벽한 아카데미 적응을 축하해요! 🎉")
+                Text(progress < 1.0 ? "느림보 하마가 벅뚜벅뚜 걸어가는 중...🦛" : "완벽한 아카데미 적응을 축하해요! 🦛 🎉")
                     .font(.caption)
 
                 ProgressView(value: progress)
