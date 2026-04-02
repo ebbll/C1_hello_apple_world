@@ -14,12 +14,12 @@ struct TaskCardView: View {
         // TODO - Group, GroupBox, Section 중 뭘 쓰는 게 좋을까?
         VStack(alignment: .leading, spacing: 15) {
             HStack {
-                Image(systemName: task.isDone ? "checkmark.square.fill" : "square")
-                    .onTapGesture {
-                        task.isDone.toggle()
-                    }
-                    .foregroundStyle(task.isDone ? .green : .primary)
-                    .font(Font.title2.bold())
+                Button(action: {
+                    task.isDone.toggle()
+                }) {
+                    Image(systemName: task.isDone ? "checkmark.square.fill" : "square")
+                        .foregroundStyle(task.isDone ? .green : .primary)
+                }
                 
                 Text(task.title)
                     .font(.title3.bold())
@@ -28,7 +28,7 @@ struct TaskCardView: View {
                 Spacer()
             }
             
-            HStack(spacing: 20) {
+            HStack(spacing: 10) {
                 ForEach(task.labels, id: \.self) { label in
                     Text(label)
                         .padding(.horizontal, 10)
@@ -47,13 +47,12 @@ struct TaskCardView: View {
             HStack(alignment: .center, spacing: 10) {
                 Spacer()
                 
-                // TODO - Button으로 변경하기
-                Image(systemName: task.isStarred ? "bookmark.fill" : "bookmark")
-                    .onTapGesture {
-                        task.isStarred.toggle()
-                    }
-                    .foregroundStyle(task.isStarred ? .yellow : .primary)
-                    .font(Font.title3.bold())
+                Button(action: {
+                    task.isStarred.toggle()
+                }) {
+                    Image(systemName: task.isStarred ? "bookmark.fill" : "bookmark")
+                        .foregroundStyle(task.isStarred ? .yellow : .primary)
+                }
             }
         }
         .padding()
