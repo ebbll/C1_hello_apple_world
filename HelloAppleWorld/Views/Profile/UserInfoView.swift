@@ -12,13 +12,28 @@ struct UserInfoView: View {
     
     var body: some View {
         VStack {
-            Image("Avatar")
-                .resizable()
-                .frame(width: 200, height: 200)
-                .clipShape(RoundedRectangle(cornerRadius: 100))
+            VStack(spacing: 10) {
+                Image(userInfo.profileImage)
+                    .resizable()
+                    .frame(width: 160, height: 160)
+                    .clipShape(RoundedRectangle(cornerRadius: 100))
+                
+                Text(userInfo.nickname)
+                    .font(.title.bold())
+                
+                Text("5기 러너")
+            }
+            .padding()
             
-            Text(userInfo.nickname ?? "닉네임 없음")
-                .font(.title)
+            VStack {
+                Label("벅뚜벅뚜 걸어가는중...🦛", systemImage: "progress.indicator")
+                    .font(.title3)
+                    .labelStyle(.titleOnly)
+
+                ProgressView(value: 0.3)
+                    .padding()
+            }
+            .padding()
         }
     }
 }
