@@ -12,10 +12,10 @@ struct MyProfileView: View {
 
     var body: some View {
         HStack {
-            Text(userInfo.nickname ?? "닉네임 없음")
+            Text(userInfo.nickname)
                 .bold()
             
-            Image("Avatar")
+            Image(userInfo.profileImage)
                 .resizable()
                 .frame(width: 40, height: 40)
                 .clipShape(RoundedRectangle(cornerRadius: 100))
