@@ -12,7 +12,7 @@ struct TotalTaskView: View {
     
     var body: some View {
         ScrollView {
-            VStack(spacing: 20) {
+            VStack(spacing: 30) {
                 ForEach(tasks.indices, id: \.self) { index in
                     TaskCardView(task: $tasks[index])
                 }
@@ -20,7 +20,7 @@ struct TotalTaskView: View {
             .padding(.horizontal, 10)
         }
         .scrollIndicators(.hidden)
-        .ignoresSafeArea()
+        .padding(.horizontal, 15)
     }
 }
 

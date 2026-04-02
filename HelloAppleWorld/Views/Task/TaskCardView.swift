@@ -12,9 +12,20 @@ struct TaskCardView: View {
     
     var body: some View {
         // TODO - Group, GroupBox, Section 중 뭘 쓰는 게 좋을까?
-        VStack(alignment: .leading) {
-            Label(task.title, systemImage: "wand.and.stars")
-                .font(.title3.bold())
+        VStack(alignment: .leading, spacing: 15) {
+            HStack {
+                Image(systemName: task.isDone ? "checkmark.square.fill" : "square")
+                    .onTapGesture {
+                        task.isDone.toggle()
+                    }
+                    .foregroundStyle(task.isDone ? .green : .primary)
+                    .font(Font.title2.bold())
+                
+                Text(task.title)
+                    .font(.title3.bold())
+                
+                Spacer()
+            }
             
             HStack(spacing: 20) {
                 ForEach(task.labels, id: \.self) { label in
@@ -32,7 +43,7 @@ struct TaskCardView: View {
             
             Text(task.content)
             
-            HStack {
+            HStack(alignment: .center, spacing: 10) {
                 Spacer()
                 
 //                Toggle(task.isDone ? "완료" : "완료하기", isOn: $task.isDone)
@@ -41,19 +52,12 @@ struct TaskCardView: View {
 //                    .toggleStyle(.button)
                 
                 // TODO - Toggle 대신 Image로 바꿔도 되는 걸까?
-                Image(systemName: task.isDone ? "checkmark.square.fill" : "square")
-                    .onTapGesture {
-                        task.isDone.toggle()
-                    }
-                    .foregroundStyle(task.isDone ? .green : .primary)
-                    .font(Font.title2.bold())
-
                 Image(systemName: task.isStarred ? "star.fill" : "star")
                     .onTapGesture {
                         task.isStarred.toggle()
                     }
                     .foregroundStyle(task.isStarred ? .yellow : .primary)
-                    .font(Font.title2.bold())
+                    .font(Font.title3.bold())
             }
         }
         .padding()
