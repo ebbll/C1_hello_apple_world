@@ -12,15 +12,17 @@ struct StarredTaskView: View {
     
     var body: some View {
         ScrollView {
-            VStack(spacing: 20) {
+            VStack(spacing: 30) {
                 ForEach(tasks.indices, id: \.self) { index in
                     if tasks[index].isStarred {
                         TaskCardView(task: $tasks[index])
                     }
                 }
             }
+            .padding(.horizontal, 10)
         }
-        .padding(.horizontal)
+        .scrollIndicators(.hidden)
+        .padding(.horizontal, 15)
     }
 }
 
