@@ -10,6 +10,8 @@ import SwiftUI
 struct TaskCardView: View {
     @Binding var task: Task
     
+    let onTap: () -> Void
+    
     var body: some View {
         VStack(alignment: .leading, spacing: 15) {
             HStack {
@@ -60,9 +62,12 @@ struct TaskCardView: View {
                 .fill(.background)
                 .shadow(color: .black.opacity(0.1), radius: 10, x: 0, y: 2)
         )
+        .onTapGesture {
+            onTap()
+        }
     }
 }
 
-#Preview {
-    TaskCardView(task: .constant(Task(title: "운동하기", labels: ["운동", "건강"], content: "오늘은 30분만 달려보자!", isDone: false, isStarred: true)))
-}
+//#Preview {
+//    TaskCardView(task: .constant(Task(title: "운동하기", labels: ["운동", "건강"], content: "오늘은 30분만 달려보자!", isDone: false, isStarred: true)))
+//}
