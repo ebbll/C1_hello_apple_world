@@ -54,7 +54,7 @@ struct ContentView: View {
     var body: some View {
         NavigationStack {
             VStack(spacing: 20) {
-                VStack {
+                VStack(spacing: 20) {
                     HStack {
                         Text("하쉽지않구마")
                             .font(.title)
@@ -68,20 +68,24 @@ struct ContentView: View {
                         }
                         .buttonStyle(.plain)
                     }
+                    
+                    Picker("할 일 필터", selection: $selectedFilter) {
+                        ForEach(TaskFilter.allCases) { filter in
+                            Text(filter.rawValue).tag(filter)
+                        }
+                    }
+                    .pickerStyle(.segmented)
+                    .padding(.horizontal, 50)
                 }
                 .padding(.horizontal)
                 .padding(.top)
-
-                Picker("할 일 필터", selection: $selectedFilter) {
-                    ForEach(TaskFilter.allCases) { filter in
-                        Text(filter.rawValue).tag(filter)
-                    }
-                }
-                .pickerStyle(.segmented)
-                .padding(.horizontal, 50)
+                .padding(.bottom, 8)
+                .background(Color(.systemBackground))
+                .zIndex(1)
 
                 TotalTaskView(tasks: $tasks, filter: selectedFilter)
             }
+            .background(Color(.systemBackground))
         }
     }
 }

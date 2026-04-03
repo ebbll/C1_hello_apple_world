@@ -43,7 +43,9 @@ struct TotalTaskView: View {
                     }
                 }
                 .padding(.horizontal, 10)
+                .padding(.vertical, 10)
             }
+            .scrollClipDisabled()
             .scrollIndicators(.hidden)
             .padding(.horizontal, 15)
             .sheet(
